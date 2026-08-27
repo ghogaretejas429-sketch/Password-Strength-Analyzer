@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Password Strength Analyzer</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #eef2f7;
+            margin: 0;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px #cccccc;
+        }
+
+        h1 {
+            text-align: center;
+            color: #315efb;
+        }
+
+        .description {
+            text-align: center;
+            color: #555;
+            margin-bottom: 25px;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            box-sizing: border-box;
+            border: 1px solid #cccccc;
+            border-radius: 8px;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background-color: #315efb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #244bd0;
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 20px;
+            background-color: #f5f7fa;
+            border-radius: 10px;
+        }
+
+        .weak {
+            color: red;
+        }
+
+        .medium {
+            color: orange;
+        }
+
+        .strong {
+            color: green;
+        }
+
+        .very-strong {
+            color: darkgreen;
+        }
+
+        .suggestions {
+            color: #555;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .info {
+            margin-top: 25px;
+            padding: 15px;
+            background-color: #eef5ff;
+            border-radius: 10px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>🔐 Password Strength Analyzer</h1>
+
+        <p class="description">
+            Check how strong your password is.
+        </p>
+
+
+        <!-- Password Form -->
+
+        <form method="POST" action="/">
+
+            <label for="password">
+                Enter Password
+            </label>
+
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Enter your password"
+                required
+            >
+
+            <button type="submit">
+                Check Password
+            </button>
+
+        </form>
+
+
+        <!-- Result -->
+
+        {% if strength %}
+
+        <div class="result">
+
+            <h2>
+                Password Strength:
+            </h2>
+
+            {% if strength == "Weak" %}
+
+                <h2 class="weak">
+                    🔴 {{ strength }}
+                </h2>
+
+            {% elif strength == "Medium" %}
+
+                <h2 class="medium">
+                    🟡 {{ strength }}
+                </h2>
+
+            {% elif strength == "Strong" %}
+
+                <h2 class="strong">
+                    🟢 {{ strength }}
+                </h2>
+
+            {% else %}
+
+                <h2 class="very-strong">
+                    🟢 {{ strength }}
+                </h2>
+
+            {% endif %}
+
+
+            <h3>
+                Score: {{ score }} / 6
+            </h3>
+
+
+            <!-- Suggestions -->
+
+            <h3>
+                💡 Suggestions
+            </h3>
+
+            {% if suggestions %}
+
+                <ul class="suggestions">
+
+                    {% for suggestion in suggestions %}
+
+                        <li>
+                            {{ suggestion }}
+                        </li>
+
+                    {% endfor %}
+
+                </ul>
+
+            {% else %}
+
+                <p>
+                    🎉 Excellent! Your password meets all
+                    basic security checks.
+                </p>
+
+            {% endif %}
+
+        </div>
+
+        {% endif %}
+
+
+        <!-- Information -->
+
+        <div class="info">
+
+            <h3>🔒 Security Tips</h3>
+
+            <ul>
+
+                <li>Use at least 8 characters.</li>
+
+                <li>Prefer 12 or more characters.</li>
+
+                <li>Use uppercase and lowercase letters.</li>
+
+                <li>Include numbers.</li>
+
+                <li>Include special characters.</li>
+
+                <li>Do not reuse the same password everywhere.</li>
+
+            </ul>
+
+        </div>
+
+    </div>
+   <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>
